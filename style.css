@@ -1,0 +1,130 @@
+/* ===== Site portfolio SAE 14 ===== */
+:root {
+  --fond: #ffffff;
+  --texte: #1d1d1f;
+  --gris: #6b6b70;
+  --ligne: #e5e5ea;
+  --accent: #1f6feb;
+  --accent-fonce: #1557c0;
+  --doux: #f4f6fa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: var(--texte);
+  background: var(--fond);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--accent); }
+
+.conteneur { width: min(1000px, 92%); margin: 0 auto; }
+
+/* ----- En-tête ----- */
+.entete { border-bottom: 1px solid var(--ligne); background: #fff; position: sticky; top: 0; z-index: 10; }
+.entete .conteneur { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 0; flex-wrap: wrap; }
+.logo { font-weight: 700; font-size: 1.1rem; color: var(--texte); text-decoration: none; }
+
+.menu { display: flex; gap: 1.3rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.menu > li { position: relative; }
+.menu a { text-decoration: none; color: var(--texte); font-size: .95rem; }
+.menu a:hover, .menu a.actif { color: var(--accent); }
+.menu a.actif { font-weight: 600; }
+
+/* sous-menu Expériences */
+.sous-menu { display: none; position: absolute; top: 100%; left: -0.8rem; list-style: none; margin: 0; padding: .5rem 0; background: #fff; border: 1px solid var(--ligne); border-radius: 8px; min-width: 220px; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+.sous-menu li a { display: block; padding: .4rem .9rem; }
+.menu > li:hover .sous-menu, .menu > li:focus-within .sous-menu { display: block; }
+
+.reseaux { display: flex; gap: .5rem; }
+.reseaux a { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+.reseaux svg { width: 17px; height: 17px; fill: currentColor; }
+.reseaux .linkedin { background: #0a66c2; }
+.reseaux .github { background: #24292f; }
+.reseaux .instagram { background: #e1306c; }
+.reseaux a:hover { opacity: .85; }
+
+/* ----- Contenu ----- */
+main { padding: 2.5rem 0 3rem; flex: 1; }
+h1 { font-size: 2.2rem; font-weight: 400; margin: 0 0 1.5rem; }
+h2 { font-weight: 500; }
+
+/* ----- Accueil ----- */
+.accueil { text-align: center; }
+.video-presentation { width: min(360px, 100%); margin: 0 auto; border-radius: 14px; background: #000; box-shadow: 0 10px 30px rgba(0,0,0,.15); }
+.accroche { font-size: 1.6rem; font-style: italic; font-weight: 700; max-width: 640px; margin: 1.8rem auto 1.2rem; line-height: 1.35; }
+.bouton { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; padding: .7rem 1.4rem; border-radius: 8px; font-weight: 600; border: none; cursor: pointer; font-size: 1rem; }
+.bouton:hover { background: var(--accent-fonce); }
+
+/* ----- À propos : diaporama ----- */
+.diaporama { position: relative; width: min(480px, 100%); margin: 0 auto; border-radius: 12px; overflow: hidden; background: #000; }
+.diapo { display: none; }
+.diapo.visible { display: block; }
+.diapo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.diapo-legende { position: absolute; bottom: 0; left: 0; right: 0; padding: .5rem; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.6)); font-size: .9rem; text-align: center; }
+.fleche { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,.8); border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; }
+.fleche.prec { left: 10px; }
+.fleche.suiv { right: 10px; }
+.points { text-align: center; margin: .7rem 0 2rem; }
+.point { display: inline-block; width: 10px; height: 10px; margin: 0 4px; border-radius: 50%; background: #c7c7cc; border: none; cursor: pointer; padding: 0; }
+.point.actif { background: var(--accent); }
+
+.qualites { text-align: center; margin-bottom: 2rem; }
+.qualites h2 { font-size: 1.1rem; font-weight: 700; }
+.qualites ul { list-style: none; padding: 0; display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; color: var(--gris); }
+
+.cv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.cv section { background: var(--doux); padding: 1.2rem 1.4rem; border-radius: 10px; }
+.cv h3 { margin-top: 0; font-weight: 600; font-size: 1.05rem; }
+.cv ul { padding-left: 1.1rem; margin: 0; }
+
+/* ----- Expériences ----- */
+.intro { max-width: 640px; }
+.liens-enfants { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.carte-lien { flex: 1 1 260px; border: 1px solid var(--ligne); border-radius: 10px; padding: 1.2rem; text-decoration: none; color: var(--texte); transition: box-shadow .2s; }
+.carte-lien:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+.carte-lien strong { color: var(--accent); display: block; margin-bottom: .3rem; }
+
+.colonnes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.colonnes h2 { font-size: 1.05rem; margin: 0 0 .6rem; }
+.colonnes img { border-radius: 8px; aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
+.colonnes a:hover img { opacity: .85; }
+.retour { display: inline-block; margin-top: 2rem; }
+
+/* ----- Blog ----- */
+.articles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+.article-apercu h2 { font-size: 1.15rem; margin: 0 0 .4rem; }
+.article-apercu h2 a { text-decoration: none; }
+.date { color: var(--gris); font-size: .85rem; }
+.article { max-width: 700px; }
+
+/* ----- Contact ----- */
+.contact { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem; }
+.contact .reseaux a { width: 30px; height: 30px; }
+.formulaire label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: .3rem; }
+.formulaire label span { font-weight: 400; color: var(--gris); }
+.formulaire input, .formulaire textarea { width: 100%; padding: .65rem; border: 1px solid #c7c7cc; border-radius: 6px; font: inherit; margin-bottom: 1rem; }
+.formulaire textarea { min-height: 130px; resize: vertical; }
+.formulaire .bouton { width: 100%; }
+.message-envoi { color: #1a7f37; font-weight: 600; }
+
+/* ----- Pied de page ----- */
+.pied { border-top: 1px solid var(--ligne); color: var(--gris); font-size: .85rem; }
+.pied .conteneur { display: flex; justify-content: space-between; padding: 1.2rem 0; flex-wrap: wrap; gap: .5rem; }
+
+/* Textes provisoires à remplacer (supprime cette règle quand tout est rempli) */
+.a-remplir { background: #fff7d6; outline: 1px dashed #e0b400; }
+
+/* ----- Mobile ----- */
+@media (max-width: 760px) {
+  .cv, .colonnes, .articles, .contact { grid-template-columns: 1fr; }
+  .accroche { font-size: 1.3rem; }
+  h1 { font-size: 1.8rem; }
+}

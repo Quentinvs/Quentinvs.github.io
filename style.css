@@ -119,8 +119,6 @@ h2 { font-weight: 500; }
 .pied { border-top: 1px solid var(--ligne); color: var(--gris); font-size: .85rem; }
 .pied .conteneur { display: flex; justify-content: space-between; padding: 1.2rem 0; flex-wrap: wrap; gap: .5rem; }
 
-/* Textes provisoires à remplacer (supprime cette règle quand tout est rempli) */
-.a-remplir { background: #fff7d6; outline: 1px dashed #e0b400; }
 
 /* ----- Mobile ----- */
 @media (max-width: 760px) {

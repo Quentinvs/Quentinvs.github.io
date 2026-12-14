@@ -64,10 +64,10 @@ h2 { font-weight: 500; }
 .bouton:hover { background: var(--accent-fonce); }
 
 /* ----- À propos : diaporama ----- */
-.diaporama { position: relative; width: min(480px, 100%); margin: 0 auto; border-radius: 12px; overflow: hidden; background: #000; }
+.diaporama { position: relative; width: min(420px, 100%); margin: 0 auto; border-radius: 12px; overflow: hidden; background: #000; }
 .diapo { display: none; }
 .diapo.visible { display: block; }
-.diapo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.diapo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; }
 .diapo-legende { position: absolute; bottom: 0; left: 0; right: 0; padding: .5rem; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.6)); font-size: .9rem; text-align: center; }
 .fleche { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,.8); border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; }
 .fleche.prec { left: 10px; }
